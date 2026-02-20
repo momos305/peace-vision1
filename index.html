@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peace Vision · soulful clarity</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f1f4f5 0%, #e7ecef 100%);
+      color: #1d2f2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* glassy header */
+    header {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      margin: 1rem 2rem 0;
+      border-radius: 80px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      box-shadow: 0 20px 40px -10px rgba(0, 40, 40, 0.2), inset 0 1px 2px rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 2rem;
+    }
+
+    /* circular logo */
+    .logo-link {
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+    .logo-link:hover { transform: scale(1.02); }
+    .logo {
+      height: 48px;
+      width: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.7);
+      box-shadow: 0 4px 10px rgba(0,30,30,0.15);
+      background: white;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #1d3b3b;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: #7f5a68; }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #9b6b7c, #b5889a, #9b6b7c);
+      background-size: 200% 200%;
+      border: none;
+      color: white !important;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      animation: gradientShift 6s ease infinite;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #845562, #a06e82, #845562);
+      transform: scale(1.02);
+    }
+
+    /* mobile menu */
+    .menu-icon {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #1d3b3b;
+      width: 40px;
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      .menu-icon { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(16px);
+        border-radius: 50px;
+        padding: 1.5rem 0;
+        margin-top: 1rem;
+        gap: 1.2rem;
+        border: 1px solid rgba(255,255,255,0.6);
+      }
+      .nav-links.show { display: flex; }
+      .navbar { flex-wrap: wrap; }
+    }
+
+    /* carousel */
+    .carousel-section {
+      max-width: 1300px;
+      margin: 4rem auto 2rem;
+      padding: 0 2rem;
+    }
+    .carousel-section h2 {
+      font-size: 2rem;
+      color: #1f4040;
+      border-left: 6px solid #b58b8b;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 48px;
+      background: rgba(220, 230, 230, 0.3);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.5);
+      padding: 1rem 0;
+    }
+    .carousel-track {
+      display: flex;
+      width: max-content;
+      animation: scrollLoop 42s linear infinite;
+      gap: 1.2rem;
+      padding: 0.6rem 0;
+    }
+    @keyframes scrollLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .carousel-card {
+      width: 280px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .carousel-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .carousel-card h3 {
+      text-align: center;
+      padding: 1.2rem 0.5rem;
+      background: rgba(255, 250, 245, 0.3);
+      color: #254a4a;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.8);
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      font-size: 2rem;
+      color: #1f3f3f;
+      cursor: pointer;
+      z-index: 12;
+    }
+    .carousel-btn:hover { background: white; color: #7f5a68; }
+    .prev { left: 18px; }
+    .next { right: 18px; }
+    @media (max-width: 600px) {
+      .prev { left: 4px; }
+      .next { right: 4px; }
+      .carousel-btn { width: 36px; height: 36px; font-size: 1.5rem; }
+    }
+
+    /* about section + hidden know more panel */
+    .about {
+      margin: 4rem 2rem;
+      border-radius: 70px;
+      padding: 3.5rem 2rem;
+      background: rgba(235, 225, 220, 0.3);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .about-content h2 {
+      font-size: 2.4rem;
+      font-weight: 430;
+      color: #204242;
+    }
+    .about p {
+      max-width: 700px;
+      margin: 1.2rem auto 2rem;
+      font-size: 1.25rem;
+      color: #2b4949;
+    }
+    .secondary-btn {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.7);
+      color: #255050;
+      padding: 0.7rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .secondary-btn:hover {
+      background: rgba(255,255,255,0.7);
+    }
+
+    /* know more panel (hidden by default) */
+    .know-more-panel {
+      display: none;
+      margin: 2rem 2rem 3rem;
+      padding: 2.5rem;
+      border-radius: 70px;
+      background: rgba(220, 235, 240, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .know-more-panel.active {
+      display: block;
+    }
+    .know-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .know-header h3 {
+      font-size: 2.2rem; color: #204242;
+    }
+    .close-know {
+      background: rgba(255,255,255,0.3); border: 1px solid white; font-size: 2rem;
+      width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; color: #1d3b3b; transition: 0.2s;
+    }
+    .close-know:hover { background: white; color: #7f5a68; }
+    .know-description {
+      font-size: 1.25rem; color: #1d3f3f; line-height: 1.7;
+    }
+    .know-description p { margin-bottom: 1.2rem; }
+
+    /* begin, healing-info, services, journey */
+    .begin, .healing-info, .services, .journey, .stats-section, .contact-section {
+      margin: 4rem 2rem;
+      padding: 2rem;
+      border-radius: 70px;
+      background: rgba(245, 240, 235, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .begin h2, .healing-info h2, .services h2, .journey h2 {
+      font-size: 2.2rem;
+      color: #204242;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .begin-grid {
+      display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;
+    }
+    .begin-card {
+      background: rgba(255,255,255,0.3); backdrop-filter: blur(14px); border-radius: 50px;
+      padding: 2.5rem 1.8rem; width: 300px; border: 1px solid rgba(255,255,255,0.7);
+      text-align: center;
+    }
+    .begin-card .icon { font-size: 3.4rem; }
+    .healing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem;
+    }
+    .healing-card {
+      background: rgba(255,255,255,0.25); backdrop-filter: blur(12px); border-radius: 40px;
+      padding: 2rem 1.8rem; border: 1px solid rgba(255,255,255,0.6); font-size: 1.15rem;
+    }
+
+    /* services grid */
+    .services-wrapper {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; justify-items: center;
+    }
+    .service-card {
+      width: 100%; max-width: 300px; background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px); border-radius: 50px; padding: 2rem 1rem;
+      border: 1px solid rgba(255,255,255,0.7); text-align: center; transition: 0.2s;
+      cursor: pointer; color: inherit;
+    }
+    .service-card:hover { background: rgba(255,255,255,0.4); transform: scale(1.02); }
+    .service-card .icon { font-size: 3rem; }
+    @media (max-width: 900px) {
+      .services-wrapper { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 550px) {
+      .services-wrapper { grid-template-columns: 1fr; }
+    }
+
+    /* service detail panel */
+    .service-detail {
+      display: none; margin: 2rem 2rem 3rem; padding: 2.5rem; border-radius: 70px;
+      background: rgba(230, 240, 245, 0.5); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .service-detail.active { display: block; }
+    .detail-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .detail-header h3 { font-size: 2.2rem; color: #204242; }
+    .close-detail {
+      background: rgba(255,255,255,0.3); border: 1px solid white; font-size: 2rem;
+      width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; color: #1d3b3b; transition: 0.2s;
+    }
+    .close-detail:hover { background: white; color: #7f5a68; }
+    .video-container {
+      width: 100%; max-width: 560px; margin: 1.5rem 0; border-radius: 40px; overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0,20,20,0.2);
+    }
+    .video-container video { width: 100%; height: auto; display: block; }
+    .service-description { font-size: 1.2rem; color: #1d3f3f; max-width: 800px; line-height: 1.6; margin-top: 1rem; }
+
+    /* journey video grid */
+    .journey-video-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem;
+    }
+    .journey-video-card {
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(12px); border-radius: 40px;
+      padding: 1.5rem 1rem; border: 1px solid rgba(255,255,255,0.6); text-align: center;
+    }
+    .journey-video-card h3 { color: #7f5a68; margin-bottom: 0.8rem; font-size: 1.5rem; }
+    .journey-video-card p { margin: 0.5rem 0 1rem; color: #1d3f3f; }
+    .journey-video-card .mini-video {
+      width: 100%; border-radius: 30px; overflow: hidden; margin-top: 0.8rem;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.1);
+    }
+    .journey-video-card video { width: 100%; height: auto; display: block; }
+    @media (max-width: 900px) {
+      .journey-video-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .journey-video-grid { grid-template-columns: 1fr; }
+    }
+
+    /* stats */
+    .stats-container {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem;
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(12px); border-radius: 80px;
+      padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.5);
+    }
+    .stat-card { text-align: center; min-width: 140px; }
+    .stat-card h3 { font-size: 3rem; font-weight: 400; color: #7f5a68; }
+
+    /* contact */
+    .contact-card {
+      background: rgba(255,255,255,0.25); backdrop-filter: blur(18px); border-radius: 70px;
+      padding: 3rem 2.5rem; border: 1px solid rgba(255,255,255,0.7);
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+    .form-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .form-row input, textarea {
+      flex: 1 1 220px; background: rgba(255,255,255,0.5); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.8); padding: 1.1rem 1.5rem; border-radius: 60px;
+      font-size: 1rem; outline: none; color: #1d3b3b;
+    }
+    textarea { border-radius: 40px; width: 100%; resize: vertical; }
+    .submit-btn {
+      background: linear-gradient(135deg, #7f5a68, #9b6b7c, #7f5a68); background-size: 200% 200%;
+      border: none; color: white; padding: 1rem 2.5rem; border-radius: 60px; font-weight: 600;
+      font-size: 1.2rem; cursor: pointer; align-self: center; min-width: 200px;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    /* footer */
+    .footer {
+      background: #0c1a1a; color: #f0e8e0; padding: 3rem 2rem 1rem;
+      border-radius: 70px 70px 0 0; margin-top: 3rem;
+    }
+    .footer-content {
+      max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: flex-start; gap: 2.5rem;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-logo {
+      height: 56px; width: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #bda79e; background: #2a3f3f;
+    }
+    .footer-left p { max-width: 260px; color: #cbbfb3; }
+    .footer-links, .footer-contact { display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-links h4, .footer-contact h4 { color: #ebd7cf; font-weight: 400; font-size: 1.3rem; }
+    .footer a, .footer-contact p {
+      color: #d4c3b8; text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .footer a:hover { color: white; padding-left: 4px; }
+    .social-inline { display: flex; gap: 1.2rem; margin-top: 0.5rem; }
+    .social-inline a { font-size: 1.6rem; color: #dccbc2; }
+    .social-inline a:hover { color: white; }
+    .footer-bottom { text-align: center; padding-top: 2.5rem; color: #a69286; border-top: 1px solid #2f4747; margin-top: 2rem; }
+
+    @media (max-width: 700px) {
+      .carousel-card { width: 220px; }
+      .stat-card h3 { font-size: 2.2rem; }
+    }
+
+    /* popup modal styling */
+    .popup-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .popup-modal.active {
+      display: flex;
+    }
+    .popup-content {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(20px);
+      border-radius: 70px;
+      padding: 2.5rem 3rem;
+      max-width: 450px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3);
+    }
+    .popup-content p {
+      font-size: 1.5rem;
+      color: #204242;
+      margin-bottom: 1.8rem;
+    }
+    .popup-content button {
+      background: rgba(127,90,104,0.8);
+      border: none;
+      color: white;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: 0.2s;
+    }
+    .popup-content button:hover {
+      background: #7f5a68;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <a href="index.html" class="logo-link">
+      <img src="images1/logo2.png" alt="Peace Vision" class="logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'48\' fill=\'%239b6b7c\' stroke=\'white\' stroke-width=\'2\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'44\' text-anchor=\'middle\' fill=\'white\' font-family=\'Arial\'%3E☮️%3C/text%3E%3C/svg%3E'">
+    </a>
+    <div class="menu-icon" id="menuToggle">☰</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact" class="btn-gradient">Book A Call</a>
+    </div>
+  </div>
+</header>
+
+<!-- CAROUSEL -->
+<section class="carousel-section">
+  <h2>Our Core Focus</h2>
+  <div class="carousel-container"><div class="carousel-track">
+    <div class="carousel-card"><img src="https://st2.depositphotos.com/3591429/11756/i/450/depositphotos_117568372-stock-photo-multiethnic-people-holding-hands.jpg" alt="Empowerment"><h3>Empowerment</h3></div>
+    <div class="carousel-card"><img src="https://s3.amazonaws.com/kajabi-storefronts-production/blogs/1024/images/V1yTG3rwT5qng3dbWQcE_Earth_Healing.jpg" alt="Healing"><h3>Healing</h3></div>
+    <div class="carousel-card"><img src="https://cpdonline.in/assets-ad/upload/course-images/11152019111014-11042019105321-WhatsApp_Image_2019-11-02_at_3_27_19_PM.jpeg" alt="Guidance"><h3>Guidance</h3></div>
+    <div class="carousel-card"><img src="https://th.bing.com/th/id/OIP.9P4vQwYB2aNI1ngnn1GMXAHaE8?o=7&cb=defcache2&rm=3&rs=1&pid=ImgDetMain" alt="Awareness"><h3>Awareness</h3></div>
+    <div class="carousel-card"><img src="https://tipsaboutgoodhealth.com/wp-content/uploads/2022/09/healthy5.png" alt="Meditation"><h3>Meditation</h3></div>
+    <div class="carousel-card"><img src="https://st2.depositphotos.com/3591429/11756/i/450/depositphotos_117568372-stock-photo-multiethnic-people-holding-hands.jpg" alt="Empowerment"><h3>Empowerment</h3></div>
+  </div><button class="carousel-btn prev">&lt;</button><button class="carousel-btn next">&gt;</button></div>
+</section>
+
+<!-- about section with "Know More" button -->
+<section class="about" id="about">
+  <div class="about-content">
+    <h2>What is Peace Vision?</h2>
+    <p>A soul-led space where emotional understanding, energy alignment and spiritual wisdom come together.</p>
+    <a class="secondary-btn" onclick="showKnowMore()">Know More</a>
+  </div>
+</section>
+
+<!-- KNOW MORE PANEL (hidden initially) -->
+<div id="knowMorePanel" class="know-more-panel">
+  <div class="know-header">
+    <h3>About Peace Vision</h3>
+    <div class="close-know" onclick="hideKnowMore()">✕</div>
+  </div>
+  <div class="know-description">
+    <p>🌿 <strong>Peace Vision</strong> is a sanctuary for holistic healing and spiritual growth. Founded in 2010, we integrate ancient wisdom with modern therapeutic practices to guide individuals toward emotional freedom and energetic balance.</p>
+    <p>🧘 Our approach combines:<br>
+    • Trauma-sensitive somatic coaching<br>
+    • Energy medicine (Reiki, Pranic Healing)<br>
+    • Mindfulness-based cognitive therapy<br>
+    • Spiritual counselling & tarot</p>
+    <p>🌟 We believe every person has an innate capacity to heal. Our role is to provide the safe space, tools, and compassionate guidance to help you reconnect with your authentic self.</p>
+    <p>🌸 Whether you're navigating grief, anxiety, or simply seeking deeper purpose, Peace Vision meets you where you are.</p>
+  </div>
+</div>
+
+<!-- begin -->
+<section class="begin"><h2>Where Should You Begin?</h2><div class="begin-grid"><div class="begin-card"><div class="icon">🕊️</div><h3>Guidance</h3><p>Meditation, Breathwork, Tarot, Aura Reading, Spiritual Counselling and more.</p></div><div class="begin-card"><div class="icon">✨</div><h3>Healing</h3><p>Reiki, EFT, NLP Coaching, Quantum Healing, Trauma Healing and more.</p></div></div></section>
+
+<!-- healing-info -->
+<section class="healing-info"><h2>Are Healings For Me?</h2><div class="healing-grid"><div class="healing-card"><p>Healings are curated for anyone who feels overwhelmed, stuck or disconnected.</p></div><div class="healing-card"><p>The process is personalised to your emotional state and energy patterns.</p></div><div class="healing-card"><p>This journey supports clarity, emotional balance and inner transformation.</p></div><div class="healing-card"><p>Each session is tailored to your unique emotional and spiritual needs.</p></div></div></section>
+
+<!-- SERVICES 6 cards (each with representative video) -->
+<section class="services" id="services">
+  <h2>Services Offered</h2>
+  <div class="services-wrapper">
+    <div class="service-card" onclick="showService('emotional')"><div class="icon">💖</div><h3>Emotional & Trauma Healing</h3></div>
+    <div class="service-card" onclick="showService('energy')"><div class="icon">✨</div><h3>Energy & Frequency Healing</h3></div>
+    <div class="service-card" onclick="showService('spiritual')"><div class="icon">🔮</div><h3>Spiritual Guidance</h3></div>
+    <div class="service-card" onclick="showService('mindbody')"><div class="icon">🧘</div><h3>Mind & Body Alignment</h3></div>
+    <div class="service-card" onclick="showService('holistic')"><div class="icon">🌿</div><h3>Holistic Remedies</h3></div>
+    <div class="service-card" onclick="showService('workshops')"><div class="icon">🌕</div><h3>Workshops & Group Healing</h3></div>
+  </div>
+</section>
+
+<!-- SERVICE DETAIL PANEL -->
+<div id="serviceDetail" class="service-detail">
+  <div class="detail-header">
+    <h3 id="detailTitle">Emotional & Trauma Healing</h3>
+    <div class="close-detail" onclick="hideDetail()">✕</div>
+  </div>
+  <div class="video-container">
+    <video id="detailVideo" controls autoplay muted loop playsinline>
+      <source src="#" type="video/mp4">
+    </video>
+  </div>
+  <div class="service-description" id="detailDescription"></div>
+</div>
+
+<!-- JOURNEY SECTION with video -->
+<section class="journey">
+  <h2>How Your Healing Journey Unfolds</h2>
+  <div class="journey-video-grid">
+    <div class="journey-video-card"><h3>Step 1</h3><p>Connect & Converse</p><div class="mini-video"><video loop autoplay muted playsinline><source src="https://assets.mixkit.co/videos/40871/40871-720.mp4"></video></div><small>warm welcome</small></div>
+    <div class="journey-video-card"><h3>Step 2</h3><p>Share Your Inner Landscape</p><div class="mini-video"><video loop autoplay muted playsinline><source src="https://assets.mixkit.co/videos/39458/39458-720.mp4"></video></div><small>open dialogue</small></div>
+    <div class="journey-video-card"><h3>Step 3</h3><p>Experience a Cleansing Session</p><div class="mini-video"><video loop autoplay muted playsinline><source src="https://assets.mixkit.co/videos/39778/39778-720.mp4"></video></div><small>energy clearing</small></div>
+    <div class="journey-video-card"><h3>Step 4</h3><p>Begin Your Personal Healing Path</p><div class="mini-video"><video loop autoplay muted playsinline><source src="https://assets.mixkit.co/videos/39457/39457-720.mp4"></video></div><small>walk your path</small></div>
+  </div>
+</section>
+
+<!-- stats -->
+<section class="stats-section"><div class="stats-container"><div class="stat-card"><h3 class="count-num" data-target="25">0+</h3><p>Years of Experience</p></div><div class="stat-card"><h3 class="count-num" data-target="101">0+</h3><p>Souls Healed</p></div><div class="stat-card"><h3 class="count-num" data-target="27">0+</h3><p>Services Offered</p></div><div class="stat-card"><h3 class="count-num" data-target="51">0+</h3><p>Spiritual Modalities</p></div></div></section>
+
+<!-- contact (phone updated to 8102850310) -->
+<section class="contact-section" id="contact">
+  <div class="contact-card">
+    <h2>Contact Us</h2>
+    <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); showPopup();">
+      <div class="form-row">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Email address" required>
+      </div>
+      <div class="form-row">
+        <input type="tel" placeholder="Phone number" required>
+        <input type="text" placeholder="Service you're interested in" required>
+      </div>
+      <textarea placeholder="Tell us about yourself or ask anything..." rows="4" required></textarea>
+      <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+    <!-- WhatsApp number updated -->
+    <p style="text-align:center; margin-top:1.5rem; color:#1d3b3b; display:flex; align-items:center; justify-content:center; gap:0.5rem;">📱 <strong>WhatsApp: +91 81028 50310</strong></p>
+  </div>
+</section>
+
+<!-- footer (phone updated) -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <img src="images1/logo2.png" alt="Peace Vision" class="footer-logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'48\' fill=\'%239b6b7c\' stroke=\'white\' stroke-width=\'2\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'44\' text-anchor=\'middle\' fill=\'white\' font-family=\'Arial\'%3E☮️%3C/text%3E%3C/svg%3E'">
+      <p>Guiding you towards emotional clarity, energy balance and spiritual awakening.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="index.html"><span>🏠</span> Home</a>
+      <a href="#services"><span>🔮</span> Services</a>
+      <a href="#contact"><span>📞</span> Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Connect</h4>
+      <p><span>✉️</span> info@peacevision.com</p>
+      <p><span>📱</span> +91 81028 50310</p> <!-- updated WhatsApp number -->
+      <div class="social-inline">
+        <a href="#">📘</a><a href="#">📷</a><a href="#">🐦</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Peace Vision. All Rights Reserved.</p></div>
+</footer>
+
+<!-- POPUP MODAL -->
+<div id="popupModal" class="popup-modal">
+  <div class="popup-content">
+    <p>✨ Thank you for reaching out.<br>We will get back to you within 24 hours.</p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+  // know more panel
+  function showKnowMore() {
+    document.getElementById('knowMorePanel').classList.add('active');
+    window.scrollTo({ top: document.getElementById('knowMorePanel').offsetTop - 100, behavior: 'smooth' });
+  }
+  function hideKnowMore() {
+    document.getElementById('knowMorePanel').classList.remove('active');
+  }
+
+  // service data 
+  const serviceData = {
+    emotional: { title: 'Emotional & Trauma Healing', video: 'https://assets.mixkit.co/videos/40770/40770-720.mp4', desc: '💖 **Emotional & Trauma Healing** — Using somatic experiencing and guided visualization, we gently release stored trauma. This therapy helps you process grief, anxiety, and emotional wounds in a safe, nurturing environment.' },
+    energy: { title: 'Energy & Frequency Healing', video: 'https://assets.mixkit.co/videos/39778/39778-720.mp4', desc: '✨ **Energy & Frequency Healing** — Reiki, sound baths, and pranic clearing remove blockages from your energy field. Restore chakra balance, elevate your vibration, and invite vibrant health.' },
+    spiritual: { title: 'Spiritual Guidance', video: 'https://assets.mixkit.co/videos/39776/39776-720.mp4', desc: '🔮 **Spiritual Guidance** — Through tarot, aura readings, and mediumship, we connect you with your higher self and spirit guides. Gain clarity on life purpose and receive messages of comfort.' },
+    mindbody: { title: 'Mind & Body Alignment', video: 'https://assets.mixkit.co/videos/39457/39457-720.mp4', desc: '🧘 **Mind & Body Alignment** — Integrate gentle yoga, breathwork, and somatic exercises to unify mind and body. Release physical tension, improve posture, and cultivate mindfulness.' },
+    holistic: { title: 'Holistic Remedies', video: 'https://assets.mixkit.co/videos/29270/29270-720.mp4', desc: '🌿 **Holistic Remedies** — Herbalism, aromatherapy, and natural supplements tailored to your constitution. Support your wellness journey with earth‑based, non‑invasive remedies.' },
+    workshops: { title: 'Workshops & Group Healing', video: 'https://assets.mixkit.co/videos/39458/39458-720.mp4', desc: '🌕 **Workshops & Group Healing** — Join community circles, group meditations, and immersive workshops. Heal together in collective energy, share experiences, and grow through shared intention.' }
+  };
+
+  function showService(key) {
+    const data = serviceData[key];
+    if (!data) return;
+    document.getElementById('detailTitle').innerText = data.title;
+    document.getElementById('detailDescription').innerHTML = data.desc;
+    const video = document.getElementById('detailVideo');
+    video.querySelector('source').src = data.video;
+    video.load(); video.play().catch(()=>{});
+    document.getElementById('serviceDetail').classList.add('active');
+    window.scrollTo({ top: document.getElementById('serviceDetail').offsetTop - 120, behavior: 'smooth' });
+  }
+
+  function hideDetail() {
+    document.getElementById('serviceDetail').classList.remove('active');
+    document.getElementById('detailVideo').pause();
+  }
+
+  // stats counter
+  (function() {
+    const counters = document.querySelectorAll('.count-num');
+    const statsSec = document.querySelector('.stats-section');
+    function startCount() {
+      counters.forEach(c => {
+        const target = parseInt(c.getAttribute('data-target'));
+        c.innerText = '0+';
+        const update = () => {
+          const cur = parseInt(c.innerText) || 0;
+          const inc = Math.ceil(target / 20);
+          if (cur < target) {
+            let nxt = cur + inc; if (nxt > target) nxt = target;
+            c.innerText = nxt + '+';
+            setTimeout(update, 40);
+          } else { c.innerText = target + '+'; }
+        };
+        update();
+      });
+    }
+    if (statsSec) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) startCount(); });
+      }, { threshold: 0.3 });
+      observer.observe(statsSec);
+    }
+  })();
+
+  // carousel buttons
+  (function() {
+    const track = document.querySelector('.carousel-track');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+    if (!track || !prev || !next) return;
+    const step = 300;
+    next.addEventListener('click', (e) => {
+      e.preventDefault(); track.style.animation = 'none';
+      track.scrollBy({ left: step, behavior: 'smooth' });
+      setTimeout(() => track.style.animation = 'scrollLoop 42s linear infinite', 300);
+    });
+    prev.addEventListener('click', (e) => {
+      e.preventDefault(); track.style.animation = 'none';
+      track.scrollBy({ left: -step, behavior: 'smooth' });
+      setTimeout(() => track.style.animation = 'scrollLoop 42s linear infinite', 300);
+    });
+  })();
+
+  // popup functions
+  function showPopup() {
+    document.getElementById('popupModal').classList.add('active');
+    // optionally reset the form (optional)
+    document.getElementById('contactForm').reset();
+  }
+
+  function closePopup() {
+    document.getElementById('popupModal').classList.remove('active');
+  }
+
+  // make functions global so onclick works
+  window.showKnowMore = showKnowMore;
+  window.hideKnowMore = hideKnowMore;
+  window.showService = showService;
+  window.hideDetail = hideDetail;
+  window.showPopup = showPopup;
+  window.closePopup = closePopup;
+</script>
+</body>
+</html>
